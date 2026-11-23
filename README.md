@@ -26,6 +26,17 @@ python --version
 On some computers, you may need to use `python3` or `py` instead of `python`.
 
 
+## Features
+
+LogLens provides the following functionality:
+
+- **Count all records:** Get the total number of records in a CSV log file.
+- **Filter by log level:** Count records matching `INFO`, `WARN`, or `ERROR`.
+- **Local processing:** Read CSV files without uploading or modifying them.
+- **No additional dependencies:** Run the program using Python's standard library.
+
+For detailed instructions, see the [installation and usage guide](docs/INSTALL.md).
+
 
 ## Getting started
 
@@ -102,6 +113,20 @@ A sample CSV file is provided at [`data/sample_logs.csv`](data/sample_logs.csv).
 
 To analyze your own CSV file, use the required column headers and provide its path using the `--file` argument.
 
+
+## Command-line reference
+
+| Argument | Description | Required |
+| --- | --- | --- |
+| `--file` | Path to the input CSV file | Yes |
+| `--level` | Filter records by `INFO`, `WARN`, or `ERROR` | No |
+| `--help` | Display available command-line options | No |
+
+To review the available options, run:
+
+```bash
+python loglens.py --help
+```
 
 ## Questions
 
