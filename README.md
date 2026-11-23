@@ -88,7 +88,20 @@ The `--file` argument is required, while `--level` is optional.
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+LogLens requires a CSV file with the following column headers, spelled exactly as shown:
+
+| Column | Description |
+| --- | --- |
+| `timestamp` | Time associated with the log record |
+| `level` | Log level of the record |
+| `message` | Message associated with the record |
+
+The accepted log levels are `INFO`, `WARN`, and `ERROR`. These values must be uppercase.
+
+A sample CSV file is provided at [`data/sample_logs.csv`](data/sample_logs.csv).
+
+To analyze your own CSV file, use the required column headers and provide its path using the `--file` argument.
+
 
 ## Questions
 
