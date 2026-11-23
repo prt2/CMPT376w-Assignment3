@@ -128,6 +128,35 @@ To review the available options, run:
 python loglens.py --help
 ```
 
-## Questions
+## Troubleshooting
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+If LogLens does not run as expected, check the following:
+
+1. **Python version:** Confirm that Python 3.10 or newer is installed.
+2. **Working directory:** Make sure you are running commands from the repository root, where `loglens.py` is located.
+3. **File path:** Verify that the CSV file exists at the path specified by `--file`.
+4. **CSV format:** Confirm that the file contains the required headers: `timestamp`, `level`, and `message`.
+5. **Log levels:** Use uppercase `INFO`, `WARN`, or `ERROR` when specifying a level.
+
+For more detailed troubleshooting instructions, see the [installation and usage guide](docs/INSTALL.md).
+
+## Data privacy
+
+LogLens processes CSV files locally. It does not upload, externally store, or modify input log data.
+
+However, log files may contain private or sensitive information. Review any log data before sharing it with others.
+
+## Reporting issues
+
+If you encounter a problem that the troubleshooting steps do not resolve, you can open an issue in the GitHub repository.
+
+When reporting a problem, include:
+
+- A brief description of the issue.
+- The command you attempted to run.
+- The error message, if applicable.
+- The steps needed to reproduce the problem.
+
+If sample data is necessary, provide only a minimal, sanitized CSV example.
+
+**Do not upload original log files containing private or sensitive information to public GitHub issues.**
