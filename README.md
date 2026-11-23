@@ -41,11 +41,50 @@ For more detailed instructions, see the [installation and usage guide](docs/INST
 
 ## Using the program
 
-Run the following command after you have found the correct folder:
+Run LogLens from the repository root, where `loglens.py` is located.
 
-`loglens --input mylog.csv --severity error`
+### Count records by log level
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+To count records with the `ERROR` level in the sample CSV file, run:
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+Replace `ERROR` with `INFO` or `WARN` to count records with a different log level.
+
+### Count all records
+
+To count all records without filtering by level, omit the optional `--level` argument:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+### View command-line options
+
+To see the available command-line arguments, run:
+
+```bash
+python loglens.py --help
+```
+
+The `--file` argument is required, while `--level` is optional.
+
+**Note:** LogLens only counts records. It does not diagnose system failures, repair log entries, or modify the original CSV file.
+
 
 ## Input format
 
