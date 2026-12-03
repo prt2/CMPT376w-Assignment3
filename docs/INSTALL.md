@@ -1,31 +1,84 @@
-# How to install LogLens and use it
+# Set up and run LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+This guide walks you through running LogLens on the included sample CSV, then on your own file. It assumes you know basic CSV formatting and have used a terminal. For an overview of what LogLens does, see the [LogLens README](../README.md).
 
-## Things you need
+## Check your Python version
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+LogLens requires Python 3.10 or newer and uses only the Python standard library. You do not need to run `pip install`.
 
-## Getting the program
+Open a terminal and run:
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+```bash
+python --version
+```
 
-Run this command:
+If `python` is not available or reports an older version, try `python3 --version` or `py --version`. Use the launcher that reports Python 3.10 or newer in place of `python` in the commands below. If none does, install or update Python before continuing.
 
-pip install loglens
+## Get the project files
 
-Then move on to the next step.
+1. On the LogLens GitHub repository page, select **Code → Download ZIP**.
+2. Extract the ZIP file.
+3. In your terminal, use `cd` to open the extracted folder that contains `loglens.py` and the `data` folder. This is the **repository root**. Run the commands below from this folder.
 
-## Running a check
+## Verify that LogLens runs
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+Count the `ERROR` records in the [sample CSV](../data/sample_logs.csv):
 
-python loglens.py data/sample_logs.csv
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+Expected output:
 
-## Problems and fixes
+```text
+Records matching ERROR: 2
+```
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+Omit `--level` to count all records:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+To see the available command-line options, run `python loglens.py --help`.
+
+## Use your own CSV file
+
+Make sure the first row contains these exact column names:
+
+| Column | Contents |
+| --- | --- |
+| `timestamp` | Time associated with the log record |
+| `level` | Log level: `INFO`, `WARN`, or `ERROR` |
+| `message` | Text of the log entry |
+
+Pass your file's path to `--file`. You do not need to move the CSV into the repository. For example, if your file is named `my logs.csv` inside a `logs` folder in the repository root, run:
+
+```bash
+python loglens.py --file "logs/my logs.csv" --level WARN
+```
+
+Replace `logs/my logs.csv` with your file's path and keep the quotes if the path contains spaces. To filter by level, use uppercase `INFO`, `WARN`, or `ERROR` with `--level`.
+
+## Troubleshoot common problems
+
+| If you see this | What to check |
+| --- | --- |
+| Your terminal cannot find Python | Repeat the [Python version check](#check-your-python-version) and use the same launcher in each command. |
+| Python cannot open `loglens.py` | Run the command from the repository root, the folder containing `loglens.py`. |
+| LogLens reports `File not found` | Check the spelling of the path passed to `--file`. Relative paths start from the repository root when you run the commands as shown. Quote paths that contain spaces. |
+| LogLens reports `Cannot read file` | Check that you have permission to read the CSV. |
+| LogLens reports missing CSV columns | Check the header row for the exact names `timestamp`, `level`, and `message`. |
+| LogLens rejects an argument | Supply the CSV path after `--file`. If you use `--level`, check the spelling and capitalization of its value. |
+
+## Report a problem without sharing private logs
+
+LogLens reads CSV files locally. It does not upload or modify them.
+
+If you open a public GitHub issue, describe the problem and include the command and error message with any sensitive details removed. If sample data is needed, share only a minimal, sanitized CSV that reproduces the problem. Do not attach your original log file.
